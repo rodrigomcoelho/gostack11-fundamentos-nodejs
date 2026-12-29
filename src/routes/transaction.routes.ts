@@ -11,7 +11,7 @@ transactionRouter.get('/', (_, response) => {
   try {
     return response.json(transactionsRepository.all());
   } catch (err) {
-    return response.status(400).json({ error: err.message });
+    return response.status(400).json({ error: (err as Error).message });
   }
 });
 
@@ -24,7 +24,7 @@ transactionRouter.post('/', async (request, response) => {
     const transaction = createTransaction.execute({ title, value, type });
     return response.json(transaction);
   } catch (err) {
-    return response.status(400).json({ error: err.message });
+    return response.status(400).json({ error: (err as Error).message });
   }
 });
 
