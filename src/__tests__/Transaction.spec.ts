@@ -1,6 +1,7 @@
 import request from 'supertest';
-import { isUuid } from 'uuidv4';
 import app from '../app';
+
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 describe('Transaction', () => {
   it('should be able to create a new transaction', async () => {
@@ -10,7 +11,7 @@ describe('Transaction', () => {
       value: 1200,
     });
 
-    expect(isUuid(response.body.id)).toBe(true);
+    expect(response.body.id).toMatch(UUID);
 
     expect(response.body).toMatchObject({
       title: 'Loan',
